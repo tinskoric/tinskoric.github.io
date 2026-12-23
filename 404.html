@@ -7,35 +7,110 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Jacquard+24&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <link href="/_app/immutable/entry/start.CyKVy6p-.js" rel="modulepreload">
+    <style>
+      /* the boot loader paints before any js; it is removed by the shell once mounted
+         the ring mirrors ProgressRing.css exactly; spans need display:block or
+         transforms and sizes are ignored on inline elements */
+      #boot {
+        position: fixed; inset: 0; z-index: 5000;
+        display: grid; place-items: center;
+        background: #000;
+        opacity: 1;
+        transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      #boot.done { opacity: 0; pointer-events: none; }
+
+      .boot-ring {
+        position: relative;
+        box-sizing: border-box;
+        padding-top: calc(2.5rem / 5);
+        width: 2.5rem; height: 2.5rem;
+        margin: auto;
+        color: #fff;
+        --ring-t: 2200ms;
+        --ring-d: calc(2.5rem - 2px);
+        --ring-dot: calc(2.5rem / 8);
+      }
+      .boot-wrap {
+        display: block;
+        position: absolute;
+        width: var(--ring-d); height: var(--ring-d);
+      }
+      .boot-wrap:nth-child(2) { transform: rotate(-14deg); }
+      .boot-wrap:nth-child(3) { transform: rotate(-28deg); }
+      .boot-wrap:nth-child(4) { transform: rotate(-42deg); }
+      .boot-wrap:nth-child(5) { transform: rotate(-56deg); }
+
+      .boot-dot {
+        display: block;
+        width: var(--ring-d); height: var(--ring-d);
+        opacity: 0; transform: rotate(225deg);
+        animation: boot-orbit var(--ring-t) infinite;
+      }
+      .boot-wrap:nth-child(2) .boot-dot { animation-delay: calc(var(--ring-t) / 30 * 1); }
+      .boot-wrap:nth-child(3) .boot-dot { animation-delay: calc(var(--ring-t) / 30 * 2); }
+      .boot-wrap:nth-child(4) .boot-dot { animation-delay: calc(var(--ring-t) / 30 * 3); }
+      .boot-wrap:nth-child(5) .boot-dot { animation-delay: calc(var(--ring-t) / 30 * 4); }
+
+      .boot-dot::after {
+        content: '';
+        position: absolute;
+        width: var(--ring-dot); height: var(--ring-dot);
+        border-radius: var(--ring-dot);
+        background: currentColor;
+      }
+
+      @keyframes boot-orbit {
+        0%   { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
+        7%   { transform: rotate(345deg); animation-timing-function: linear; }
+        35%  { transform: rotate(495deg); animation-timing-function: ease-in-out; }
+        42%  { transform: rotate(690deg); animation-timing-function: linear; }
+        70%  { transform: rotate(835deg); opacity: 1; animation-timing-function: linear; }
+        76%  { opacity: 1; }
+        77%  { transform: rotate(955deg); animation-timing-function: ease-in; }
+        78%  { transform: rotate(955deg); opacity: 0; }
+        100% { transform: rotate(955deg); opacity: 0; }
+      }
+    </style>
+    <link href="/_app/immutable/entry/start.CVkIr2HA.js" rel="modulepreload">
 		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/R788qrqa.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/h8ijDpkU.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/C4nfrKgE.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/Dln4r_7c.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.DYlS9x4w.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BTivf4Yo.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BHYt_wc9.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BnvrwdO1.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BYZGPuUo.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.CTCLbR5u.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.DRXernl7.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CqQ7SbBl.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CwNFZZ7k.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DZKbakVV.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BncaAojV.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B5uU9UsZ.js" rel="modulepreload">
 		
-		<link href="/_app/immutable/assets/viewerOptions.DhxqSEkX.css" rel="stylesheet">
-		<link href="/_app/immutable/assets/0.Azl3FcVv.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/viewerOptions.kVvH0LSJ.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.cpUQUMiQ.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
+    <div id="boot" aria-hidden="true">
+      <div class="boot-ring">
+        <span class="boot-wrap"><span class="boot-dot"></span></span>
+        <span class="boot-wrap"><span class="boot-dot"></span></span>
+        <span class="boot-wrap"><span class="boot-dot"></span></span>
+        <span class="boot-wrap"><span class="boot-dot"></span></span>
+        <span class="boot-wrap"><span class="boot-dot"></span></span>
+      </div>
+    </div>
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_mhxnll = {
+					__sveltekit_1l6ivml = {
 						base: "",
-						version: "1798045715229"
+						version: "1798053933880"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.CyKVy6p-.js").then(async (kit) => {
-						kit.init(__sveltekit_mhxnll);
-						const app = await import("/_app/immutable/entry/app.DYlS9x4w.js");
+					import("/_app/immutable/entry/start.CVkIr2HA.js").then(async (kit) => {
+						kit.init(__sveltekit_1l6ivml);
+						const app = await import("/_app/immutable/entry/app.CTCLbR5u.js");
 						kit.start(app, element);
 					});
 				}

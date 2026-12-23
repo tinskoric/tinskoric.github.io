@@ -1,0 +1,1 @@
+import{nt as e,ot as t}from"./BYZGPuUo.js";var n=e({count:0});function r(){t(()=>{n.count+=1});let e=!1;return()=>{e||(e=!0,t(()=>{n.count=Math.max(0,n.count-1)}))}}export{r as n,n as t};
