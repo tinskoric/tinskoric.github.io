@@ -1,0 +1,30 @@
+# Immutable build output: hashed by Vite, safe to cache forever
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Rasterized faces and blare art: hashed filenames from the import.meta.glob
+/*
+  Cache-Control: public, max-age=3600
+
+# Staged quarto bodies and media: unhashed names, keep short-ish
+/qdoc/*
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# Content index: must revalidate so new posts show up after a deploy
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The shell itself
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Long-cache the fonts and static icons
+/logo.ico
+  Cache-Control: public, max-age=604800
